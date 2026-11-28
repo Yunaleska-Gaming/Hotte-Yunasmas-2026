@@ -1,0 +1,553 @@
+:root {
+    --accent: #2a4a59;
+    --glass: rgba(255, 255, 255, 0.4);
+    --text: #f6f6f6;
+    --winner: #b2d9ed;
+    --accent-light: #548296;
+    --night: #060d15;
+}
+
+::-webkit-slider-thumb {
+    color: var(--accent);
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    text-decoration: none;
+}
+
+/* POLICES */
+@font-face {
+    font-family: 'Colonna';
+    font-display: swap;
+    src: url('../fonts/Colonna.eot');
+    src: url('../fonts/Colonna.eot') format('embedded-opentype'),
+        url('../fonts/Colonna.woff2') format('woff2'),
+        url('../fonts/Colonna.woff') format('woff'),
+        url('../fonts/Colonna.ttf') format('truetype'),
+        url('../fonts/Colonna.svg#Colonna') format('svg');
+}
+
+@font-face {
+    font-family: 'Merry Christmas Flake';
+    src: url('../fonts/MerryChristmasFlake.eot');
+    src: url('../fonts/MerryChristmasFlake.eot?#iefix') format('embedded-opentype'),
+        url('../fonts/MerryChristmasFlake.woff2') format('woff2'),
+        url('../fonts/MerryChristmasFlake.woff') format('woff'),
+        url('../fonts/MerryChristmasFlake.ttf') format('truetype'),
+        url('../fonts/MerryChristmasFlake.svg#MerryChristmasFlake') format('svg');
+    font-weight: normal;
+    font-style: normal;
+    font-display: swap;
+}
+
+/* BASE */
+html,
+body {
+    height: 100%;
+}
+
+body {
+    font-family: Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+    color: var(--text);
+    background: #0b0b0b;
+    overflow-y: auto;
+}
+
+a {
+    color: var(--accent-light);
+}
+
+/* ARRIÈRE-PLAN */
+#bgVideo {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: -2;
+}
+
+.overlay {
+    position: fixed;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(0, 0, 0, .35), rgba(0, 0, 0, .6));
+    z-index: -1;
+}
+
+/* STRUCTURE ET EN-TÊTE */
+.container {
+    max-width: 1400px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+.header {
+    text-align: center;
+    margin-bottom: 1.2rem;
+}
+
+.header h1 {
+    text-align: center;
+    width: 100%;
+    font-family: 'Merry Christmas Flake';
+    letter-spacing: 5px;
+    font-weight: normal;
+    font-size: 6rem;
+    z-index: 1;
+}
+
+.number {
+    font-family: 'Colonna';
+}
+
+.subtitle {
+    opacity: .9;
+    display: none;
+}
+
+ul {
+    display: flex;
+    align-items: center;
+    justify-content: space-evenly;
+    gap: 1rem;
+    max-width: 1400px;
+    margin: 0 auto 1rem;
+}
+
+li img {
+    width: 100%;
+    object-fit: contain;
+}
+
+/* GRILLE DU CALENDRIER */
+.calendar {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: 1rem;
+    align-items: start;
+}
+
+/* CARTES ET RECTO */
+.card {
+    perspective: 1000px;
+    min-width: 0;
+}
+
+.flip {
+    position: relative;
+    width: 100%;
+    padding-top: 100%;
+    transform-style: preserve-3d;
+    transition: transform .6s;
+    cursor: pointer;
+}
+
+.card.locked .flip {
+    cursor: default;
+    opacity: .85;
+}
+
+.face {
+    position: absolute;
+    inset: 0;
+    border-radius: 12px;
+    overflow: hidden;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, .6);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.front {
+    background: linear-gradient(180deg, rgba(0, 0, 0, .25), rgba(0, 0, 0, .45));
+}
+
+.front img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: contrast(.95) saturate(1.05);
+}
+
+.front .dayBadge {
+    position: absolute;
+    top: 8px;
+    left: 8px;
+    background: var(--glass);
+    padding: .25rem .5rem;
+    border-radius: 8px;
+    font-weight: 700;
+    z-index: 1;
+}
+
+.front .gameTitle {
+    position: absolute;
+    bottom: 8px;
+    left: 8px;
+    right: 8px;
+    text-align: left;
+    padding: .4rem;
+    font-size: .85rem;
+    background: linear-gradient(180deg, transparent, rgba(0, 0, 0, .45));
+}
+
+/* VERSO DES CARTES */
+.back {
+    transform: rotateY(180deg);
+    background:
+        radial-gradient(ellipse at top, rgba(178, 217, 237, .12), transparent 65%),
+        linear-gradient(160deg, var(--accent), var(--night));
+    border: 1px solid rgba(178, 217, 237, .35);
+    box-shadow: inset 0 0 15px rgba(178, 217, 237, .05), 0 8px 20px rgba(0, 0, 0, .6);
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: center;
+    gap: .35rem;
+    padding: .65rem;
+    overflow-y: auto;
+    text-align: center;
+}
+
+.back>* {
+    flex-shrink: 0;
+    max-width: 100%;
+}
+
+/* QUESTIONS */
+.questionHeading {
+    width: 100%;
+    font-size: .6rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: .5px;
+    color: var(--winner);
+}
+
+.questionTitle {
+    font-size: .95rem;
+    font-weight: 800;
+    line-height: 1.2;
+    overflow-wrap: anywhere;
+}
+
+.questionAnswers {
+    display: flex;
+    flex-direction: column;
+    gap: .3rem;
+    width: 100%;
+    counter-reset: answers;
+}
+
+.answer {
+    counter-increment: answers;
+    width: 100%;
+    padding: .25rem .4rem;
+    background: rgba(255, 255, 255, .05);
+    border: 1px solid rgba(178, 217, 237, .2);
+    border-radius: 6px;
+}
+
+.answerLabel {
+    display: flex;
+    align-items: center;
+    gap: .4rem;
+    font-size: .75rem;
+    font-weight: 500;
+    line-height: 1.2;
+    text-align: left;
+}
+
+.answerLabel::before {
+    content: counter(answers, upper-alpha);
+    display: grid;
+    place-items: center;
+    flex: 0 0 18px;
+    width: 18px;
+    height: 18px;
+    background: rgba(178, 217, 237, .12);
+    color: var(--winner);
+    border-radius: 4px;
+    font-size: .65rem;
+    font-weight: 700;
+    line-height: 1;
+    text-align: center;
+}
+
+.answerName {
+    flex: 1;
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+/* RÉSULTATS */
+.answerPercentage {
+    color: var(--winner);
+    font-size: .75rem;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+}
+
+.answerProgress {
+    width: 100%;
+    height: 5px;
+    margin-top: .3rem;
+    background: rgba(0, 0, 0, .4);
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.answerBar {
+    height: 100%;
+    background: linear-gradient(90deg, var(--accent), var(--accent-light));
+    border-radius: inherit;
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform .9s ease-out .3s;
+}
+
+.flip.is-flipped .answerBar {
+    transform: scaleX(1);
+}
+
+.answer.winner {
+    background: rgba(178, 217, 237, .12);
+    border-color: var(--winner);
+    box-shadow: 0 0 8px rgba(178, 217, 237, .2);
+}
+
+.winner .answerName {
+    color: var(--winner);
+    font-weight: 700;
+}
+
+.winner .answerLabel::before {
+    background: var(--winner);
+    color: var(--night);
+}
+
+.winner .answerBar {
+    background: linear-gradient(90deg, var(--accent-light), var(--winner));
+}
+
+.questionNote {
+    color: var(--winner);
+    font-size: .65rem;
+    font-weight: 400;
+    line-height: 1.2;
+    overflow-wrap: anywhere;
+}
+
+.winnerNote {
+    font-size: .7rem;
+    font-weight: 700;
+}
+
+/* =========================================
+   ICÔNES FONT AWESOME
+   ========================================= */
+
+/* Propriétés communes */
+.back .winnerNote::before,
+.back .tieNote::before,
+.back .pendingNote::before,
+.back .emptyNote::before,
+.back .offline::before {
+    font-family: "Font Awesome 6 Free";
+    font-weight: 900;
+    font-style: normal;
+    display: inline-block;
+    color: var(--winner);
+    margin-right: .35rem;
+}
+
+
+/* Victoire */
+.back .winnerNote::before {
+    content: "\f091";
+}
+
+
+/* Égalité */
+.back .tieNote::before {
+    content: "\f2b5";
+}
+
+
+/* Résultats en attente */
+.back .pendingNote::before {
+    content: "\f017";
+}
+
+
+/* Aucun vote */
+.back .emptyNote::before {
+    content: "\f080";
+}
+
+
+/* Journée offline */
+.back .offline::before {
+    content: "\f2dc";
+}
+
+.voteCount {
+    font-size: .6rem;
+    color: rgba(246, 246, 246, .65);
+}
+
+/* JOURNÉES OFFLINE */
+.back:has(.offline) {
+    justify-content: safe center;
+    gap: .5rem;
+}
+
+.offline {
+    font-size: 1.25rem;
+    font-weight: 800;
+    line-height: 1.2;
+}
+
+.back:has(.offline) .questionNote {
+    font-size: .75rem;
+}
+
+/* RETOURNEMENT ET VERROUILLAGE */
+.card:not(.locked) .flip.is-flipped {
+    transform: rotateY(180deg);
+}
+
+.lockOverlay {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(transparent, rgba(0, 0, 0, .4));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    font-weight: 700;
+    font-size: 1rem;
+}
+
+.lockOverlay .pad {
+    background: rgba(0, 0, 0, .45);
+    padding: .3rem .6rem;
+    border-radius: 15px;
+    margin: 1rem;
+    text-align: center;
+}
+
+.footer {
+    margin: 50px auto 1rem;
+    text-align: center;
+    padding: 1rem 0;
+    background: rgba(0, 0, 0, .4);
+    border-radius: 15px;
+    width: min(500px, 100%);
+}
+
+.card:focus-visible {
+    outline: 3px solid var(--winner);
+    border-radius: 12px;
+}
+
+.small {
+    font-size: .85rem;
+    opacity: .95;
+}
+
+.empty-day {
+    visibility: hidden;
+    pointer-events: none;
+}
+
+/* RESPONSIVE */
+@media (max-width: 1000px) {
+    .calendar {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+
+    ul,
+    .empty-day {
+        display: none;
+    }
+
+    .header h1 {
+        font-size: 5rem;
+    }
+}
+
+@media (max-width: 700px) {
+    .container {
+        padding: 1rem;
+    }
+
+    .calendar {
+        grid-template-columns: minmax(0, 1fr);
+        gap: .8rem;
+    }
+
+    .flip {
+        padding-top: 66%;
+    }
+
+    .header h1 {
+        font-size: 2.5rem;
+    }
+
+    .front img {
+        object-fit: contain;
+    }
+
+    .back {
+        padding: 1rem;
+        gap: .5rem;
+        justify-content: safe center;
+    }
+
+    .questionHeading,
+    .questionNote,
+    .voteCount {
+        font-size: .75rem;
+    }
+
+    .questionTitle {
+        font-size: 1.15rem;
+    }
+
+    .answer {
+        padding: .4rem .6rem;
+    }
+
+    .answerLabel,
+    .answerPercentage {
+        font-size: .9rem;
+    }
+
+    .answerProgress {
+        height: 7px;
+    }
+
+    .winnerNote {
+        font-size: .85rem;
+    }
+}
+
+/* ACCESSIBILITÉ */
+@media (prefers-reduced-motion: reduce) {
+
+    .flip,
+    .answerBar {
+        transition: none;
+    }
+}
