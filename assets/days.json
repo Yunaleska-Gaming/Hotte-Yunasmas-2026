@@ -3,15 +3,15 @@
         "day": 1,
         "question": {
             "title": "Sucré ou salé ?",
-            "closed": true,
+            "closed": false,
             "answers": [
                 {
                     "label": "Sucré",
-                    "votes": 5
+                    "votes": 0
                 },
                 {
                     "label": "Salé",
-                    "votes": 20
+                    "votes": 0
                 }
             ]
         }
