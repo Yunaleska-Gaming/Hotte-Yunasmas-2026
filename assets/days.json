@@ -3,7 +3,7 @@
         "day": 1,
         "question": {
             "title": "Sucré ou salé ?",
-            "closed": false,
+            "closed": true,
             "answers": [
                 {
                     "label": "Sucré",
@@ -20,7 +20,7 @@
         "day": 2,
         "question": {
             "title": "Dragon Ball Z ou Saint Seiya ?",
-            "closed": false,
+            "closed": true,
             "answers": [
                 {
                     "label": "Dragon Ball Z",
