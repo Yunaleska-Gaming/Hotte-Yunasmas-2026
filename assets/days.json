@@ -7,11 +7,11 @@
             "answers": [
                 {
                     "label": "Sucré",
-                    "votes": 0
+                    "votes": 4
                 },
                 {
                     "label": "Salé",
-                    "votes": 0
+                    "votes": 6
                 }
             ]
         }
@@ -24,11 +24,11 @@
             "answers": [
                 {
                     "label": "Dragon Ball Z",
-                    "votes": 0
+                    "votes": 8
                 },
                 {
                     "label": "Saint Seiya",
-                    "votes": 0
+                    "votes": 3
                 }
             ]
         }
