@@ -41,15 +41,15 @@
         "day": 4,
         "question": {
             "title": "Été ou hiver ?",
-            "closed": false,
+            "closed": true,
             "answers": [
                 {
                     "label": "Été",
-                    "votes": 0
+                    "votes": 2
                 },
                 {
                     "label": "Hiver",
-                    "votes": 0
+                    "votes": 6
                 }
             ]
         }
